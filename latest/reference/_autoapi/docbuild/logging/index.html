@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>docbuild.logging &#8212; Docbuild Documentation 0.1.dev815+ge28aa3ff0.d20261202</title>
+    <title>docbuild.logging &#8212; Docbuild Documentation 0.1.dev824+g52df7b727.d20261202</title>
   
   
   
@@ -42,7 +42,7 @@
   <link rel="preload" as="script" href="../../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../../../_static/documentation_options.js?v=22bdc376"></script>
+    <script src="../../../../_static/documentation_options.js?v=1837d062"></script>
     <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -61,11 +61,11 @@
     <link rel="index" title="Index" href="../../../../genindex.html" />
     <link rel="search" title="Search" href="../../../../search.html" />
     <link rel="next" title="docbuild.models" href="../models/index.html" />
-    <link rel="prev" title="docbuild.exceptions.NoDeliverablesError" href="../exceptions/NoDeliverablesError.html" />
+    <link rel="prev" title="docbuild.exceptions.ZipArchiveError" href="../exceptions/ZipArchiveError.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.31.0" />
+  <meta name="docsearch:version" content="0.32.0" />
   
     
     <script src="../../../../_static/searchtools.js"></script>
@@ -417,6 +417,7 @@
 <li class="toctree-l4"><a class="reference internal" href="../cli/cmd_build/cmd_llms/index.html">docbuild.cli.cmd_build.cmd_llms</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../cli/cmd_build/cmd_run/index.html">docbuild.cli.cmd_build.cmd_run</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../cli/cmd_build/cmd_sitemap/index.html">docbuild.cli.cmd_build.cmd_sitemap</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../cli/cmd_build/cmd_zip/index.html">docbuild.cli.cmd_build.cmd_zip</a></li>
 </ul>
 </details></li>
 <li class="toctree-l3"><a class="reference internal" href="../cli/cmd_c14n/index.html">docbuild.cli.cmd_c14n</a></li>
@@ -496,6 +497,7 @@
 </details></li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="../exceptions/index.html">docbuild.exceptions</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l3"><a class="reference internal" href="../exceptions/NoDeliverablesError.html">docbuild.exceptions.NoDeliverablesError</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../exceptions/ZipArchiveError.html">docbuild.exceptions.ZipArchiveError</a></li>
 </ul>
 </details></li>
 <li class="toctree-l2 current active"><a aria-current="page" class="current reference internal" href="#">docbuild.logging</a></li>
@@ -713,11 +715,11 @@
 <tr class="row-even"><td><p><a class="reference internal" href="#docbuild.logging.resolve_class" title="docbuild.logging.resolve_class"><code class="xref py py-obj docutils literal notranslate"><span class="pre">resolve_class</span></code></a>(path) → type</p></td>
 <td><p>Dynamically imports and returns a class from a string path.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#docbuild.logging.build_handlers_from_config" title="docbuild.logging.build_handlers_from_config"><code class="xref py py-obj docutils literal notranslate"><span class="pre">build_handlers_from_config</span></code></a>(config) → list[logging.Handler]</p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#docbuild.logging.build_handlers_from_config" title="docbuild.logging.build_handlers_from_config"><code class="xref py py-obj docutils literal notranslate"><span class="pre">build_handlers_from_config</span></code></a>(config, *[, file_logging]) → list[logging.Handler]</p></td>
 <td><p>Build handler instances from a logging config dict without starting listeners.</p></td>
 </tr>
 <tr class="row-even"><td><p><a class="reference internal" href="#docbuild.logging.setup_logging" title="docbuild.logging.setup_logging"><code class="xref py py-obj docutils literal notranslate"><span class="pre">setup_logging</span></code></a>(cliverbosity, log_dir[, user_config]) → None</p></td>
-<td><p>Set up a non-blocking, configurable logging system.</p></td>
+<td><p>Set up non-blocking logging, with file handlers enabled when a log directory is given.</p></td>
 </tr>
 </tbody>
 </table>
@@ -753,7 +755,7 @@
 
 <dl class="py function">
 <dt class="sig sig-object py" id="docbuild.logging.build_handlers_from_config">
-<span class="sig-prename descclassname"><span class="pre">docbuild.logging.</span></span><span class="sig-name descname"><span class="pre">build_handlers_from_config</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">config</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)"><span class="pre">dict</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">Any</span><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)"><span class="pre">list</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/library/logging.html#logging.Handler" title="(in Python v3.15)"><span class="pre">logging.Handler</span></a><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#docbuild.logging.build_handlers_from_config" title="Link to this definition">#</a></dt>
+<span class="sig-prename descclassname"><span class="pre">docbuild.logging.</span></span><span class="sig-name descname"><span class="pre">build_handlers_from_config</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">config</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)"><span class="pre">dict</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">Any</span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">file_logging</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)"><span class="pre">list</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/library/logging.html#logging.Handler" title="(in Python v3.15)"><span class="pre">logging.Handler</span></a><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#docbuild.logging.build_handlers_from_config" title="Link to this definition">#</a></dt>
 <dd><p>Build handler instances from a logging config dict without starting listeners.</p>
 <p>This is a small helper useful for unit tests: it constructs handler
 objects and attaches formatters according to the provided <cite>config</cite>
@@ -762,8 +764,8 @@ but does not start any background listener or register global state.</p>
 
 <dl class="py function">
 <dt class="sig sig-object py" id="docbuild.logging.setup_logging">
-<span class="sig-prename descclassname"><span class="pre">docbuild.logging.</span></span><span class="sig-name descname"><span class="pre">setup_logging</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">cliverbosity</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">log_dir</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/library/pathlib.html#pathlib.Path" title="(in Python v3.15)"><span class="pre">pathlib.Path</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">user_config</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)"><span class="pre">dict</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">Any</span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span></span><a class="headerlink" href="#docbuild.logging.setup_logging" title="Link to this definition">#</a></dt>
-<dd><p>Set up a non-blocking, configurable logging system.</p>
+<span class="sig-prename descclassname"><span class="pre">docbuild.logging.</span></span><span class="sig-name descname"><span class="pre">setup_logging</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">cliverbosity</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">log_dir</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/library/pathlib.html#pathlib.Path" title="(in Python v3.15)"><span class="pre">pathlib.Path</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">user_config</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)"><span class="pre">dict</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">Any</span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span></span><a class="headerlink" href="#docbuild.logging.setup_logging" title="Link to this definition">#</a></dt>
+<dd><p>Set up non-blocking logging, with file handlers enabled when a log directory is given.</p>
 </dd></dl>
 
 </section>
@@ -780,12 +782,12 @@ but does not start any background listener or register global state.</p>
                   
 <div class="prev-next-area">
     <a class="left-prev"
-       href="../exceptions/NoDeliverablesError.html"
+       href="../exceptions/ZipArchiveError.html"
        title="previous page">
       <i class="fa-solid fa-angle-left"></i>
       <div class="prev-next-info">
         <p class="prev-next-subtitle">previous</p>
-        <p class="prev-next-title">docbuild.exceptions.NoDeliverablesError</p>
+        <p class="prev-next-title">docbuild.exceptions.ZipArchiveError</p>
       </div>
     </a>
     <a class="right-next"
