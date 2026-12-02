@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>docbuild.cli.alias &#8212; Docbuild Documentation 0.1.dev803+g2bb222a56.d20261130</title>
+    <title>docbuild.cli.alias &#8212; Docbuild Documentation 0.1.dev812+gef5aa7ad7.d20261202</title>
   
   
   
@@ -42,7 +42,7 @@
   <link rel="preload" as="script" href="../../../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../../../../_static/documentation_options.js?v=a88d3c0f"></script>
+    <script src="../../../../../_static/documentation_options.js?v=862199c2"></script>
     <script src="../../../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -433,6 +433,7 @@
 </ul>
 </details></li>
 <li class="toctree-l3"><a class="reference internal" href="../cmd_doctor/index.html">docbuild.cli.cmd_doctor</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../cmd_help/index.html">docbuild.cli.cmd_help</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../cmd_metadata/index.html">docbuild.cli.cmd_metadata</a></li>
 <li class="toctree-l3 has-children"><a class="reference internal" href="../cmd_portal/index.html">docbuild.cli.cmd_portal</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l4"><a class="reference internal" href="../cmd_portal/cmd_dir/index.html">docbuild.cli.cmd_portal.cmd_dir</a></li>
@@ -491,6 +492,10 @@
 </details></li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="../../constants/index.html">docbuild.constants</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l3"><a class="reference internal" href="../../constants/DependencySpec.html">docbuild.constants.DependencySpec</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../exceptions/index.html">docbuild.exceptions</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../exceptions/NoDeliverablesError.html">docbuild.exceptions.NoDeliverablesError</a></li>
 </ul>
 </details></li>
 <li class="toctree-l2"><a class="reference internal" href="../../logging/index.html">docbuild.logging</a></li>
@@ -695,6 +700,9 @@
   <section id="module-docbuild.cli.alias">
 <span id="docbuild-cli-alias"></span><h1>docbuild.cli.alias<a class="headerlink" href="#module-docbuild.cli.alias" title="Link to this heading">#</a></h1>
 <p>Small Click group supporting aliases for docbuild subcommands.</p>
+<p>Use <a class="reference internal" href="AliasGroup.html#docbuild.cli.alias.AliasGroup" title="docbuild.cli.alias.AliasGroup"><code class="xref py py-class docutils literal notranslate"><span class="pre">AliasGroup</span></code></a> as the <code class="docutils literal notranslate"><span class="pre">cls</span></code> of a Click group. Its subcommands
+can then also be called by a short alias, for example
+<strong class="command">docbuild cache ls</strong> for <strong class="command">docbuild cache list</strong>.</p>
 <section id="classes">
 <h2>Classes<a class="headerlink" href="#classes" title="Link to this heading">#</a></h2>
 <div class="toctree-wrapper compound">
