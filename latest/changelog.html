@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Change Log &#8212; Docbuild Documentation 0.1.dev812+gef5aa7ad7.d20261202</title>
+    <title>Change Log &#8212; Docbuild Documentation 0.1.dev815+ge28aa3ff0.d20261202</title>
   
   
   
@@ -42,7 +42,7 @@
   <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="_static/documentation_options.js?v=862199c2"></script>
+    <script src="_static/documentation_options.js?v=22bdc376"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/clipboard.min.js?v=a7894cd8"></script>
@@ -472,6 +472,8 @@ configuration first. If a doctype matches no deliverables, it prints an
 error message and exits with a non-zero code before updating repositories
 or generating any files. Previously, it silently reported success without
 building anything. (<a class="extlink-gh reference external" href="https://github.com/openSUSE/docbuild/issues/830">GH #830</a>)</p></li>
+<li><p>Build transfers now omit hidden directories from target directories while
+preserving hidden files. (<a class="extlink-gh reference external" href="https://github.com/openSUSE/docbuild/issues/845">GH #845</a>)</p></li>
 </ul>
 </section>
 <section id="improved-documentation">
@@ -511,6 +513,7 @@ configuration, portal XML, doctype syntax, and logging. (<a class="extlink-gh re
 <ul class="simple">
 <li><p>Added an Epic issue template with a prefilled <a href="#id1"><span class="problematic" id="id2">``</span></a>Epic: `` title, a required goal, and optional success criteria. Related work can be tracked in sub-issues. (<a class="extlink-gh reference external" href="https://github.com/openSUSE/docbuild/issues/809">GH #809</a>)</p></li>
 <li><p>The changelog check now excludes <code class="docutils literal notranslate"><span class="pre">changelog.d/README.rst</span></code> from newsfragment filename validation, so updates to the README no longer fail the check. (<a class="extlink-gh reference external" href="https://github.com/openSUSE/docbuild/issues/814">GH #814</a>)</p></li>
+<li><p>Fixed SLES 16.1 Portal Config file for Quickstart Guide. (<a class="extlink-gh reference external" href="https://github.com/openSUSE/docbuild/issues/851">GH #851</a>)</p></li>
 </ul>
 </section>
 <section id="security">
