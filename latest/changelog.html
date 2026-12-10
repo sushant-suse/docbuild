@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Change Log &#8212; Docbuild Documentation 0.1.dev836+gc84587068.d20261208</title>
+    <title>Change Log &#8212; Docbuild Documentation 0.1.dev841+g82c563b7b.d20261210</title>
   
   
   
@@ -42,7 +42,7 @@
   <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="_static/documentation_options.js?v=64df2a60"></script>
+    <script src="_static/documentation_options.js?v=5b9fcd5d"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/clipboard.min.js?v=a7894cd8"></script>
@@ -482,6 +482,8 @@ An error from the input iterator is now raised instead of ending the iteration a
 <li><p>Improved the docstrings of <code class="xref py py-func docutils literal notranslate"><span class="pre">extract_prebuilt_metadata()</span></code> and its helpers in <code class="xref py py-mod docutils literal notranslate"><span class="pre">docbuild.tasks.metadata.prebuilt</span></code> (related to <a class="extlink-gh reference external" href="https://github.com/openSUSE/docbuild/issues/327">GH #327</a>). (<a class="extlink-gh reference external" href="https://github.com/openSUSE/docbuild/issues/860">GH #860</a>)</p></li>
 <li><p>Improved the docstrings of the XInclude helper functions in <a class="reference internal" href="reference/_autoapi/docbuild/config/xml/xinclude/index.html#module-docbuild.config.xml.xinclude" title="docbuild.config.xml.xinclude"><code class="xref py py-mod docutils literal notranslate"><span class="pre">docbuild.config.xml.xinclude</span></code></a> (related to <a class="extlink-gh reference external" href="https://github.com/openSUSE/docbuild/issues/327">GH #327</a>). (<a class="extlink-gh reference external" href="https://github.com/openSUSE/docbuild/issues/864">GH #864</a>)</p></li>
 <li><p>Improved the docstrings of the live progress display in <a class="reference internal" href="reference/_autoapi/docbuild/utils/display/index.html#module-docbuild.utils.display" title="docbuild.utils.display"><code class="xref py py-mod docutils literal notranslate"><span class="pre">docbuild.utils.display</span></code></a> (related to <a class="extlink-gh reference external" href="https://github.com/openSUSE/docbuild/issues/327">GH #327</a>). (<a class="extlink-gh reference external" href="https://github.com/openSUSE/docbuild/issues/872">GH #872</a>)</p></li>
+<li><p>Added new section “Preparing Rootless Docker” in the Developer Guide. (<a class="extlink-gh reference external" href="https://github.com/openSUSE/docbuild/issues/875">GH #875</a>)</p></li>
+<li><p>Improved the docstrings of the doctype model in <a class="reference internal" href="reference/_autoapi/docbuild/models/doctype/index.html#module-docbuild.models.doctype" title="docbuild.models.doctype"><code class="xref py py-mod docutils literal notranslate"><span class="pre">docbuild.models.doctype</span></code></a> (related to <a class="extlink-gh reference external" href="https://github.com/openSUSE/docbuild/issues/327">GH #327</a>). (<a class="extlink-gh reference external" href="https://github.com/openSUSE/docbuild/issues/880">GH #880</a>)</p></li>
 </ul>
 </section>
 <section id="features">
@@ -490,8 +492,11 @@ An error from the input iterator is now raised instead of ending the iteration a
 <li><p>Added optional build failure emails for product maintainers and a run-wide
 digest for administrators. Enable notifications with <code class="docutils literal notranslate"><span class="pre">general.enable_mail</span></code>
 and configure the SMTP relay in the environment’s <code class="docutils literal notranslate"><span class="pre">[mail]</span></code> section. (<a class="extlink-gh reference external" href="https://github.com/openSUSE/docbuild/issues/749">GH #749</a>)</p></li>
+<li><p>Add monotonic build run ID numbering and structured outcome tracking models for deliverable results. (<a class="extlink-gh reference external" href="https://github.com/openSUSE/docbuild/issues/767">GH #767</a>)</p></li>
 <li><p>Generated Markdown now links to generated Markdown pages instead of their HTML counterparts, preserving fragment targets. Links to excluded or omitted HTML pages are converted to readable plain text. (<a class="extlink-gh reference external" href="https://github.com/openSUSE/docbuild/issues/808">GH #808</a>)</p></li>
 <li><p>Added <code class="docutils literal notranslate"><span class="pre">paths.llms_result_dir_dyn</span></code> to customize the Markdown output subdirectory using <code class="docutils literal notranslate"><span class="pre">{{lang}}</span></code>, <code class="docutils literal notranslate"><span class="pre">{{product}}</span></code>, <code class="docutils literal notranslate"><span class="pre">{{docset}}</span></code>, and <code class="docutils literal notranslate"><span class="pre">{{deliverable}}</span></code> placeholders with early config validation. (<a class="extlink-gh reference external" href="https://github.com/openSUSE/docbuild/issues/819">GH #819</a>)</p></li>
+<li><p><strong class="command">docbuild build zip</strong> now creates several ZIP archives at the same time, up to <code class="docutils literal notranslate"><span class="pre">max_workers</span></code> from the app config.
+If an archive fails, the other archives are still created, and all errors are reported at the end. (<a class="extlink-gh reference external" href="https://github.com/openSUSE/docbuild/issues/871">GH #871</a>)</p></li>
 </ul>
 </section>
 <section id="infrastructure">
@@ -500,6 +505,7 @@ and configure the SMTP relay in the environment’s <code class="docutils litera
 <li><p>Added <code class="file docutils literal notranslate"><span class="pre">src</span></code> to <code class="docutils literal notranslate"><span class="pre">testpaths</span></code> in <code class="file docutils literal notranslate"><span class="pre">.pytest.ini</span></code>, so pytest also runs the doctests in the source code.
 Fixed seven doctests in <a class="reference internal" href="reference/_autoapi/docbuild/models/doctype/index.html#module-docbuild.models.doctype" title="docbuild.models.doctype"><code class="xref py py-mod docutils literal notranslate"><span class="pre">docbuild.models.doctype</span></code></a>, <a class="reference internal" href="reference/_autoapi/docbuild/models/language/index.html#module-docbuild.models.language" title="docbuild.models.language"><code class="xref py py-mod docutils literal notranslate"><span class="pre">docbuild.models.language</span></code></a>, <a class="reference internal" href="reference/_autoapi/docbuild/utils/concurrency/index.html#module-docbuild.utils.concurrency" title="docbuild.utils.concurrency"><code class="xref py py-mod docutils literal notranslate"><span class="pre">docbuild.utils.concurrency</span></code></a>, <a class="reference internal" href="reference/_autoapi/docbuild/utils/decorators/index.html#module-docbuild.utils.decorators" title="docbuild.utils.decorators"><code class="xref py py-mod docutils literal notranslate"><span class="pre">docbuild.utils.decorators</span></code></a> and <a class="reference internal" href="reference/_autoapi/docbuild/utils/paths/index.html#module-docbuild.utils.paths" title="docbuild.utils.paths"><code class="xref py py-mod docutils literal notranslate"><span class="pre">docbuild.utils.paths</span></code></a> that did not match the current code.
 Added the pytest plugin <code class="file docutils literal notranslate"><span class="pre">tests/doctest_fixtures.py</span></code> with a <code class="docutils literal notranslate"><span class="pre">doctest_namespace</span></code> fixture, so doctests can use <a class="reference external" href="https://docs.python.org/3/library/asyncio.html#module-asyncio" title="(in Python v3.15)"><code class="xref py py-mod docutils literal notranslate"><span class="pre">asyncio</span></code></a> without an import line. (<a class="extlink-gh reference external" href="https://github.com/openSUSE/docbuild/issues/868">GH #868</a>)</p></li>
+<li><p>For <code class="file docutils literal notranslate"><span class="pre">tools/sync-cn2prebuilt.sh</span></code>: Sync HTML files recursively and preserve latest and dev links. Add repeatable <code class="docutils literal notranslate"><span class="pre">--path</span></code> as an alternative to <code class="docutils literal notranslate"><span class="pre">--from-file</span></code>. (<a class="extlink-gh reference external" href="https://github.com/openSUSE/docbuild/issues/877">GH #877</a>)</p></li>
 <li><p>Create <code class="file docutils literal notranslate"><span class="pre">Dockerfile</span></code> and documentation</p></li>
 </ul>
 </section>
